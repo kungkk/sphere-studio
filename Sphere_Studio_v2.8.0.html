@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sphere Studio — v2.8.0 Final Integration & Acceptance</title>
+<style>
+:root{color-scheme:dark;--bg:#08090d;--panel:#12151d;--line:#292e3b;--muted:#9ba3b5;--accent:#d7b779;--text:#f2f3f6}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font:14px/1.4 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+.app{height:100%;display:grid;grid-template-columns:320px 1fr;grid-template-rows:64px 1fr;transition:grid-template-columns .2s}.app.panel-hidden{grid-template-columns:0 1fr}.app.panel-hidden .sidebar{padding:0;overflow:hidden;border:0;visibility:hidden}.top{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid var(--line);background:#0c0e14}.brand{display:flex;align-items:center;gap:12px}.mark{width:32px;height:32px;border:1px solid #8e7548;border-radius:50%;display:grid;place-items:center;color:var(--accent);font-size:18px}.brand b{letter-spacing:.08em;font-size:13px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.16em}.top-actions{display:flex;gap:8px}.sidebar{overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:18px}.section{padding:0 0 17px;margin-bottom:17px;border-bottom:1px solid var(--line)}.section:last-child{border:0}.section h3{margin:0 0 12px;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--accent)}.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:11px 0}.row label{color:#d8dbe4;font-size:12px}.row output{color:var(--muted);font-variant-numeric:tabular-nums;font-size:11px;min-width:42px;text-align:right}input[type=range]{width:100%;accent-color:var(--accent)}input[type=text],select{background:#0b0d13;border:1px solid var(--line);border-radius:7px;padding:9px;color:var(--text);width:100%;outline:none}input[type=color]{width:42px;height:28px;border:0;background:none}button,.filebtn{border:1px solid var(--line);border-radius:8px;background:#1a1e29;color:var(--text);padding:9px 12px;font:inherit;font-size:12px;cursor:pointer;transition:.15s}button:hover,.filebtn:hover{border-color:#a78d5a;background:#242938}button.primary{background:#b99b64;color:#111;border-color:#b99b64;font-weight:700}button.ghost{background:transparent}.buttonrow{display:flex;gap:8px;flex-wrap:wrap}.buttonrow>*{flex:1}.drop{display:block;width:100%;box-sizing:border-box;position:relative;min-height:76px;border:1px dashed #50586a;border-radius:10px;padding:16px;text-align:center;color:var(--muted);font-size:11px;line-height:1.55;cursor:pointer;overflow:hidden;white-space:normal;overflow-wrap:anywhere}.drop:focus-within{outline:2px solid #d7b779;outline-offset:2px}.drop strong{display:block;color:#e9eaf0;font-size:12px;line-height:1.4;margin-bottom:4px}.drop.drag{border-color:var(--accent);background:#292315}.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.thumb{aspect-ratio:1;position:relative;border-radius:6px;overflow:hidden;background:#08090d;border:1px solid var(--line)}.thumb img{width:100%;height:100%;object-fit:cover}.thumb button{position:absolute;right:2px;top:2px;padding:1px 5px;border:0;background:#000b;color:white;border-radius:4px}.stage{position:relative;min-width:0;min-height:0;background:radial-gradient(ellipse at 50% 45%,#1a1c25 0%,#0b0c12 56%,#050609 100%);overflow:hidden}.stage canvas{width:100%;height:100%;display:block;touch-action:none}.overlay{position:absolute;pointer-events:none;inset:0;display:flex;align-items:flex-start;justify-content:center;padding-top:7vh;text-align:center}.overlay h1{font-family:Georgia,serif;font-weight:400;letter-spacing:.18em;font-size:clamp(20px,3vw,42px);margin:0;text-shadow:0 2px 18px #000}.overlay p{font-size:10px;letter-spacing:.35em;color:#d6c9b2;margin:10px 0 0;text-transform:uppercase}.hud{position:absolute;bottom:20px;left:0;right:0;display:flex;justify-content:center;gap:8px;pointer-events:none}.pill{border:1px solid #ffffff25;background:#090b10b8;color:#c5cad5;padding:6px 10px;border-radius:99px;font-size:10px;letter-spacing:.08em;backdrop-filter:blur(8px)}.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none}.empty div{max-width:330px;color:var(--muted);font-size:12px}.empty b{display:block;color:#ececf1;font:22px Georgia,serif;margin-bottom:9px}.status{font-size:10px;color:var(--muted);margin-top:8px;min-height:14px}.check{display:flex;align-items:center;gap:8px;color:#cdd1dc;font-size:12px}.check input{accent-color:var(--accent)}.lightbox{display:none;position:absolute;inset:0;z-index:4;background:#050609ed;align-items:center;justify-content:center;flex-direction:column;padding:40px}.lightbox.open{display:flex}.lightbox img{max-width: min(86%,900px);max-height:82%;object-fit:contain;box-shadow:0 20px 80px #000}.lightbox-close{position:absolute;right:22px;top:18px;font-size:24px;padding:5px 14px}.lightbox div{color:#c6cbd5;font-size:11px;margin-top:12px;letter-spacing:.08em}
+.overlay.intro-active h1{animation:titleMaterialize 1.8s cubic-bezier(.2,.7,.2,1) both}.overlay.intro-active p{animation:subtitleMaterialize 2.1s .25s ease both}@keyframes titleMaterialize{0%{opacity:0;letter-spacing:.55em;filter:blur(10px);transform:translateY(10px)}100%{opacity:1;letter-spacing:.18em;filter:blur(0);transform:translateY(0)}}@keyframes subtitleMaterialize{0%{opacity:0;letter-spacing:.7em;filter:blur(6px)}100%{opacity:1;letter-spacing:.35em;filter:blur(0)}}
+@media(prefers-reduced-motion:reduce){.overlay.intro-active h1,.overlay.intro-active p{animation:none}.sphere-reveal img{transition:none}}
+
+.sphere-reveal{position:absolute;inset:0;z-index:3;display:none;pointer-events:none;background:#050609;overflow:hidden}.sphere-reveal.active{display:block}.sphere-reveal img{position:absolute;left:50%;top:50%;width:1px;height:1px;max-width:none;max-height:none;object-fit:contain;opacity:0;transform:translate(-50%,-50%);transform-origin:center center;will-change:left,top,width,height,transform,opacity}.sphere-reveal-caption{position:absolute;left:clamp(20px,5vw,72px);bottom:clamp(34px,7vh,76px);color:#fff;text-shadow:0 2px 18px #000;pointer-events:none;z-index:2;opacity:0;transition:opacity .45s ease}.sphere-reveal.active .sphere-reveal-caption{opacity:1}.sphere-reveal-caption span{font-size:10px;letter-spacing:.25em;color:#d8c39b}.sphere-reveal-caption h2{font:clamp(18px,3vw,34px) Georgia,serif;font-weight:400;letter-spacing:.08em;margin:8px 0 0}.sphere-reveal-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff25;z-index:2}.sphere-reveal-progress i{display:block;width:0;height:100%;background:#d7b779}.sphere-reveal.active:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0005 0%,transparent 24%,transparent 70%,#0008 100%);z-index:1}
+.sphere-reveal.transition-black:after{animation:revealBlack 1.1s ease both;background:#000;z-index:4}@keyframes revealBlack{0%,100%{opacity:0}45%,55%{opacity:1}}
+.sphere-reveal.transition-slide img{animation:revealSlideIn .95s cubic-bezier(.18,.78,.22,1) both}@keyframes revealSlideIn{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+.sphere-reveal.transition-zoom img{animation:revealZoomIn .95s cubic-bezier(.18,.78,.22,1) both}@keyframes revealZoomIn{from{filter:brightness(.7);transform:scale(.94)}to{filter:brightness(1);transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.sphere-reveal.transition-slide img,.sphere-reveal.transition-zoom img,.sphere-reveal.transition-black:after{animation:none!important}}.sphere-reveal img.camera-zoom-in{transform:scale(var(--camera-scale,1.08))}.sphere-reveal img.camera-zoom-out{transform:scale(1)}.sphere-reveal img.camera-pan-left{transform:translateX(var(--camera-pan,-2%)) scale(1.04)}.sphere-reveal img.camera-pan-right{transform:translateX(var(--camera-pan,2%)) scale(1.04)}.sphere-reveal img.camera-pan-up{transform:translateY(var(--camera-pan,-2%)) scale(1.04)}.sphere-reveal img.camera-pan-down{transform:translateY(var(--camera-pan,2%)) scale(1.04)}.sphere-reveal img.camera-drift{transform:translate3d(var(--camera-pan,-1.5%),1%,0) scale(var(--camera-scale,1.06))}.sphere-reveal img.camera-static{transform:none}
+.showcase{display:none;position:absolute;inset:0;z-index:3;background:#050609;overflow:hidden;align-items:center;justify-content:center}.showcase.active{display:flex}.showcase img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(1);transition:opacity .85s ease,transform 4s cubic-bezier(.2,.65,.3,1);will-change:transform,opacity}.showcase img.enter{opacity:1}.showcase img.motion-zoom.enter{transform:scale(1.09)}.showcase img.motion-kenburns.enter{transform:scale(1.12) translate3d(-1.2%,.6%,0)}.showcase img.motion-slide{transform:translateX(6%) scale(1.015)}.showcase img.enter.motion-slide{transform:translateX(0) scale(1)}.showcase img.motion-fadeblack{transition:opacity .55s ease}.showcase img.camera-motion{transform-origin:center center}.showcase img.camera-zoom-in.enter{transform:scale(var(--camera-scale,1.08))}.showcase img.camera-zoom-out{transform:scale(var(--camera-scale,1.08))}.showcase img.camera-zoom-out.enter{transform:scale(1)}.showcase img.camera-pan-left.enter{transform:translateX(var(--camera-pan, -2%)) scale(1.04)}.showcase img.camera-pan-right.enter{transform:translateX(var(--camera-pan, 2%)) scale(1.04)}.showcase img.camera-pan-up.enter{transform:translateY(var(--camera-pan, -2%)) scale(1.04)}.showcase img.camera-pan-down.enter{transform:translateY(var(--camera-pan, 2%)) scale(1.04)}.showcase img.camera-drift.enter{transform:translate3d(var(--camera-pan, -1.5%),1%,0) scale(var(--camera-scale,1.06))}.showcase:after{content:"";position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:1}.showcase.transition-black:after{animation:fadeThroughBlack 1.1s ease both}@keyframes fadeThroughBlack{0%,100%{opacity:0}45%,55%{opacity:1}}.showcase-caption,.showcase-progress{z-index:2}.showcase-caption{position:absolute;left:clamp(20px,5vw,72px);bottom:clamp(34px,7vh,76px);color:#fff;text-shadow:0 2px 18px #000;pointer-events:none}.showcase-caption span{font-size:10px;letter-spacing:.25em;color:#d8c39b}.showcase-caption h2{font:clamp(18px,3vw,34px) Georgia,serif;font-weight:400;letter-spacing:.08em;margin:8px 0 0}.showcase-progress{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff25}.showcase-progress i{display:block;width:0;height:100%;background:#d7b779}.showcase-exit{display:none;position:absolute;z-index:4;right:18px;top:18px}.showcase-exit.active{display:block}.showcase-exit button{background:#090b10bb;backdrop-filter:blur(8px)}
+@media(max-width:760px){.app{grid-template-columns:1fr;grid-template-rows:58px 1fr}.sidebar{position:absolute;z-index:5;left:0;top:58px;bottom:0;width:min(320px,88vw);transform:translateX(-101%);transition:.2s;box-shadow:10px 0 40px #0008}.sidebar.open{transform:translateX(0)}.top{padding:0 12px}.stage{grid-row:2}.top .brand small{display:none}}
+</style></head>
+<body><div class="app">
+<header class="top"><div class="brand"><div class="mark">✧</div><div><b>SPHERE STUDIO</b><small>V2.8.0 · FINAL INTEGRATION & ACCEPTANCE</small></div></div><div class="top-actions"><button id="panelToggle" class="ghost">☰ Controls</button><button id="resetBtn">Reset view</button><button id="fullscreenBtn">Fullscreen</button></div></header>
+<aside class="sidebar" id="sidebar">
+ <section class="section"><h3>01 / Photo library</h3><label class="drop" id="drop"><strong>＋ Add portrait photographs</strong>Choose multiple images or drag them here<br>Images stay in this browser session.<input id="files" type="file" accept="image/*" multiple hidden></label><div class="buttonrow" style="margin-top:9px"><button id="clearBtn">Clear all</button><button id="shuffleBtn">Shuffle order</button></div><div class="status" id="photoStatus">No photos loaded.</div><div class="thumbs" id="thumbs"></div></section>
+ <section class="section"><h3>02 / Sphere geometry</h3><div class="row"><label for="density">Portrait density</label><output id="densityOut">18 × 9</output></div><input id="density" type="range" min="6" max="30" value="18"><div class="row"><label for="rows">Vertical rows</label><output id="rowsOut">9</output></div><input id="rows" type="range" min="4" max="16" value="9"><div class="row"><label for="radius">Sphere radius</label><output id="radiusOut">1.00</output></div><input id="radius" type="range" min="70" max="145" value="100"><div class="row"><label for="tile">Portrait tile size</label><output id="tileOut">1.00</output></div><input id="tile" type="range" min="55" max="125" value="100"><div class="row"><label for="spacing">Tile spacing</label><output id="spacingOut">1.08</output></div><input id="spacing" type="range" min="85" max="140" value="108"><div class="row"><label for="sphereGlow">Atmospheric lighting</label><output id="sphereGlowOut">65%</output></div><input id="sphereGlow" type="range" min="0" max="100" value="65"><label class="check"><input id="starfield" type="checkbox" checked> Ambient starfield</label><div class="row"><label for="depthEffect">Depth and curvature</label><output id="depthEffectOut">70%</output></div><input id="depthEffect" type="range" min="0" max="100" value="70"><div class="row"><label for="introDuration">Sphere materialization</label><output id="introDurationOut">1.8s</output></div><input id="introDuration" type="range" min="0.6" max="4" step="0.2" value="1.8"></section>
+ <section class="section"><h3>03 / Motion & camera</h3><div class="row"><label for="axis">Rotation axis</label></div><select id="axis"><option value="horizontal">Horizontal orbit</option><option value="vertical">Vertical orbit</option><option value="diagonal">Diagonal orbit</option></select><div class="row"><label for="speed">Auto rotation</label><output id="speedOut">0.02×</output></div><input id="speed" type="range" min="0" max="100" value="2"><div class="row"><label for="tilt">Vertical tilt</label><output id="tiltOut">0°</output></div><input id="tilt" type="range" min="-35" max="35" value="0"><div class="row"><label for="zoom">Camera distance</label><output id="zoomOut">1.00×</output></div><input id="zoom" type="range" min="65" max="160" value="100"><label class="check" style="margin-top:9px"><input id="inertia" type="checkbox" checked> Momentum after dragging</label><label class="check"><input id="auto" type="checkbox" checked> Continuous rotation</label><label class="check" style="margin-top:9px"><input id="dragRotate" type="checkbox" checked> Drag to rotate</label></section>
+ <section class="section"><h3>04 / Art direction</h3><div class="row"><label for="bg">Background</label><input id="bg" type="color" value="#08090d"></div><div class="row"><label for="title">Main title</label></div><input id="title" type="text" value="SPHERE STUDIO" maxlength="48"><div class="row"><label for="subtitle">Subtitle</label></div><input id="subtitle" type="text" value="A CINEMATIC PORTRAIT EXPERIENCE" maxlength="64"><label class="check" style="margin-top:10px"><input id="showText" type="checkbox" checked> Show title overlay</label></section>
+ <section class="section"><h3>05 / Cinematic showcase</h3><div class="buttonrow"><button id="sphereMode" class="primary">Sphere gallery</button><button id="showcaseMode">Showcase</button></div><div class="row"><label for="sceneDuration">Portrait duration</label><output id="sceneDurationOut">4.0s</output></div><input id="sceneDuration" type="range" min="2" max="12" value="4"><div class="row"><label for="sceneTransition">Transition</label></div><select id="sceneTransition"><option value="fade">Crossfade</option><option value="black">Fade through black</option><option value="slide">Lateral slide</option><option value="zoom">Slow zoom</option></select><div class="row"><label for="sceneFit">Portrait framing</label></div><select id="sceneFit"><option value="contain">Fit whole photograph</option><option value="cover">Fill screen (crop)</option></select><label class="check" style="margin-top:10px"><input id="sceneKenBurns" type="checkbox" checked> Subtle camera movement</label><div class="row"><label for="cameraPreset">Camera preset</label></div><select id="cameraPreset"><option value="gentle-zoom-in">Gentle zoom in</option><option value="gentle-zoom-out">Gentle zoom out</option><option value="pan-left">Pan left</option><option value="pan-right">Pan right</option><option value="pan-up">Pan up</option><option value="pan-down">Pan down</option><option value="drift">Gentle diagonal drift</option><option value="static">Static camera</option></select><div class="row"><label for="cameraIntensity">Camera intensity</label><output id="cameraIntensityOut">35%</output></div><input id="cameraIntensity" type="range" min="0" max="100" value="35"><div class="buttonrow" style="margin-top:10px"><button id="scenePrev">← Previous</button><button id="scenePlay" class="primary">▶ Play sequence</button><button id="sceneNext">Next →</button></div><div class="status" id="sceneStatus">Load photographs, then enter Showcase.</div></section>
+ <section class="section"><h3>05 / Sphere reveal sequence</h3><div class="row"><label for="spherePause">Initial sphere rotation</label><output id="spherePauseOut">5.0s</output></div><input id="spherePause" type="range" min="1" max="15" value="5"><div class="row"><label for="revealDuration">Portrait reveal duration</label><output id="revealDurationOut">2.5s</output></div><input id="revealDuration" type="range" min="1" max="6" step="0.5" value="2.5"><button id="sphereRevealBtn" class="primary" style="width:100%;margin-top:8px">▶ Start random sphere reveal</button><div class="status" id="sphereRevealStatus">Rotate, extract each randomly selected portrait, present it, then return it to its sphere position.</div><div class="status" id="revealDiagnostics" aria-live="polite">Reveal QA: waiting · 0 successful · 0 failed</div></section>
+ <section class="section"><h3>06 / Project</h3><div class="buttonrow"><button id="saveBtn" class="primary">Save project</button><button id="loadBtn">Load project</button></div><div class="buttonrow" style="margin-top:8px"><button id="relinkBtn">Relink project photos</button></div><input id="projectFile" type="file" accept="application/json" hidden><input id="relinkFiles" type="file" accept="image/*" multiple hidden><div class="status">Sphere Studio v2.8.0 · Projects embed photographs. Older filename-only projects can be relinked.</div></section>
+</aside>
+<main class="stage" id="stage"><canvas id="canvas"></canvas><div class="overlay" id="overlay"><div><h1 id="titleView">SPHERE STUDIO</h1><p id="subtitleView">A CINEMATIC PORTRAIT EXPERIENCE</p></div></div><div class="empty" id="empty"><div><b>Your portraits, in orbit.</b>Upload a collection of photographs to build a rotating 3D spherical gallery. Drag to explore · Scroll to zoom.</div></div><div class="hud"><span class="pill" id="countPill">0 PHOTOS</span><span class="pill">DRAG TO ROTATE</span><span class="pill">DOUBLE-CLICK TO ENLARGE</span></div><div class="sphere-reveal" id="sphereReveal"><img id="sphereRevealImage" alt="Featured portrait"><div class="sphere-reveal-caption"><span id="sphereRevealIndex">01 / 01</span><h2 id="sphereRevealCaption"></h2></div><div class="sphere-reveal-progress"><i id="sphereRevealProgress"></i></div></div><div class="showcase" id="showcase" aria-live="polite"><img id="showcaseImage" alt="Cinematic portrait"><img id="showcaseImageB" alt="Cinematic portrait"><div class="showcase-caption"><span id="showcaseIndex">01 / 01</span><h2 id="showcaseName"></h2></div><div class="showcase-progress"><i id="showcaseProgress"></i></div></div><div class="showcase-exit" id="showcaseExit"><button id="exitShowcase">✕ Back to sphere</button></div><div class="lightbox" id="lightbox"><button class="lightbox-close" id="lightboxClose">×</button><img id="lightboxImage" alt="Selected portrait"><div id="lightboxCaption"></div></div></main>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),canvas=$('canvas'),ctx=canvas.getContext('2d');let photos=[],raf=0,last=0,rotY=0,rotX=0,drag=null,dpr=1,W=0,H=0,velX=0,velY=0,renderedCards=[];
+const controls=['density','rows','radius','tile','spacing','speed','tilt','zoom','sphereGlow','depthEffect','introDuration'];let pointerTime=0,sphereIntro=1,sphereIntroStart=0;
+function val(id){return +$(id).value}function setOut(id,t){$(id+'Out').textContent=t}
+function triggerSphereIntro(){if(!photos.length)return;sphereIntro=0;sphereIntroStart=performance.now();$('overlay').classList.remove('intro-active');void $('overlay').offsetWidth;$('overlay').classList.add('intro-active');}
+function resize(){const r=$('stage').getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}window.addEventListener('resize',resize);resize();
+function loadFiles(list){const files=[...list].filter(f=>f.type.startsWith('image/'));Promise.all(files.map(file=>new Promise(resolve=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>resolve({file,url,img,name:file.name});img.onerror=()=>{URL.revokeObjectURL(url);resolve(null)};img.src=url;}))).then(items=>{const added=items.filter(Boolean);photos.push(...added);renderThumbs();if(added.length&&!sceneMode)triggerSphereIntro();if(sceneMode&&photos.length&&!showImg.src)showScenePhoto();});}
+$('files').onchange=e=>{loadFiles(e.target.files);e.target.value=''};$('drop').ondragover=e=>{e.preventDefault();$('drop').classList.add('drag')};$('drop').ondragleave=()=> $('drop').classList.remove('drag');$('drop').ondrop=e=>{e.preventDefault();$('drop').classList.remove('drag');loadFiles(e.dataTransfer.files)};
+function renderThumbs(){
+ const host=$('thumbs');host.replaceChildren();
+ photos.forEach((p,i)=>{
+  const d=document.createElement('div');d.className='thumb';d.dataset.index=String(i);
+  const im=document.createElement('img');im.alt=p.name||`Photograph ${i+1}`;im.loading='lazy';im.src=p.url;
+  const b=document.createElement('button');b.type='button';b.textContent='×';b.title='Remove photo';b.dataset.removeIndex=String(i);b.setAttribute('aria-label',`Remove ${p.name||'photo'}`);
+  d.append(im,b);host.append(d);
+ });
+ $('photoStatus').textContent=photos.length?`${photos.length} photographs loaded.`:'No photos loaded.';
+ $('countPill').textContent=`${photos.length} PHOTOS`;$('empty').style.display=photos.length?'none':'grid';
+ updateSceneStatus();
+}
+function releasePhoto(p){if(p?.url&&p.url.startsWith('blob:'))URL.revokeObjectURL(p.url)}
+function stopRevealForLibraryChange(){if(typeof revealRunning!=='undefined'&&revealRunning)finishSphereReveal('Sequence stopped because the photo library changed.');}
+function removePhotoAt(index){if(!Number.isInteger(index)||index<0||index>=photos.length)return;
+ stopRevealForLibraryChange();const removed=photos[index];const wasCurrent=sceneIndex===index;
+ if(wasCurrent){sceneRequest++;clearTransitionTimers();stopScene();}
+ photos.splice(index,1);releasePhoto(removed);
+ if(index<sceneIndex)sceneIndex--;else if(wasCurrent)sceneIndex=photos.length?Math.min(index,photos.length-1):0;
+ if(!photos.length){stopScene();showImg.removeAttribute('src');showImgB.removeAttribute('src');sceneIndex=0;scenePlaying=false;}
+ else if(sceneMode&&wasCurrent)showScenePhoto();
+ renderThumbs();
+}
+$('thumbs').addEventListener('click',e=>{const button=e.target.closest('button[data-remove-index]');if(!button)return;e.preventDefault();e.stopPropagation();removePhotoAt(Number(button.dataset.removeIndex));});
+$('clearBtn').addEventListener('click',()=>{
+ stopRevealForLibraryChange();sceneRequest++;clearTransitionTimers();stopScene();
+ photos.forEach(releasePhoto);photos=[];sceneIndex=0;scenePlaying=false;
+ showImg.removeAttribute('src');showImgB.removeAttribute('src');showImg.className='';showImgB.className='';
+ renderThumbs();$('sceneStatus').textContent='Photo library cleared.';updateSceneStatus();
+});
+$('shuffleBtn').onclick=()=>{stopRevealForLibraryChange();for(let i=photos.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[photos[i],photos[j]]=[photos[j],photos[i]]}renderThumbs()};
+controls.forEach(id=>$(id).addEventListener('input',()=>{updateLabels();if(id==='tilt')rotX=val('tilt')*Math.PI/180}));function updateLabels(){setOut('density',`${val('density')} × ${val('rows')}`);setOut('rows',val('rows'));setOut('radius',(val('radius')/100).toFixed(2));setOut('tile',(val('tile')/100).toFixed(2));setOut('spacing',(val('spacing')/100).toFixed(2));setOut('speed',(val('speed')/100).toFixed(2)+'×');setOut('tilt',val('tilt')+'°');setOut('zoom',(val('zoom')/100).toFixed(2)+'×');$('sphereGlowOut').textContent=val('sphereGlow')+'%';$('depthEffectOut').textContent=val('depthEffect')+'%';$('introDurationOut').textContent=val('introDuration').toFixed(1)+'s'}updateLabels();
+$('bg').oninput=()=>{$('stage').style.background=$('bg').value};$('title').oninput=()=> $('titleView').textContent=$('title').value;$('subtitle').oninput=()=> $('subtitleView').textContent=$('subtitle').value;$('showText').onchange=()=> $('overlay').style.display=$('showText').checked?'flex':'none';
+function rotate(p){let x=p[0],y=p[1],z=p[2],c=Math.cos(rotY),s=Math.sin(rotY);let x1=x*c-z*s,z1=x*s+z*c;let cy=Math.cos(rotX),sy=Math.sin(rotX);return [x1,y*cy-z1*sy,y*sy+z1*cy]}
+function project(p){const q=rotate(p),f=Math.min(W,H)*.78*val('zoom')/100,cam=3.25;const k=f/(cam-q[2]);return [W/2+q[0]*k,H/2-q[1]*k,k,q[2]]}
+function basis(lat,lon){const n=[Math.cos(lat)*Math.sin(lon),Math.sin(lat),Math.cos(lat)*Math.cos(lon)];const right=[Math.cos(lon),0,-Math.sin(lon)];const up=[-Math.sin(lat)*Math.sin(lon),Math.cos(lat),-Math.sin(lat)*Math.cos(lon)];return {n,right,up}}
+function mix(a,b,t){return a+(b-a)*t}function triImage(img,p0,p1,p2,uv0,uv1,uv2){const den=uv0[0]*(uv1[1]-uv2[1])+uv1[0]*(uv2[1]-uv0[1])+uv2[0]*(uv0[1]-uv1[1]);if(Math.abs(den)<1e-5)return;const a=(p0[0]*(uv1[1]-uv2[1])+p1[0]*(uv2[1]-uv0[1])+p2[0]*(uv0[1]-uv1[1]))/den;const c=(p0[0]*(uv2[0]-uv1[0])+p1[0]*(uv0[0]-uv2[0])+p2[0]*(uv1[0]-uv0[0]))/den;const b=(p0[1]*(uv1[1]-uv2[1])+p1[1]*(uv2[1]-uv0[1])+p2[1]*(uv0[1]-uv1[1]))/den;const d=(p0[1]*(uv2[0]-uv1[0])+p1[1]*(uv0[0]-uv2[0])+p2[1]*(uv1[0]-uv0[0]))/den;const e=(p0[0]-a*uv0[0]-c*uv0[1]),f=(p0[1]-b*uv0[0]-d*uv0[1]);ctx.save();ctx.beginPath();ctx.moveTo(p0[0],p0[1]);ctx.lineTo(p1[0],p1[1]);ctx.lineTo(p2[0],p2[1]);ctx.closePath();ctx.clip();ctx.transform(a,b,c,d,e,f);ctx.drawImage(img,0,0);ctx.restore()}
+function cropTexture(img,aspect){const c=document.createElement('canvas');c.width=512;c.height=Math.max(1,Math.round(512/aspect));const g=c.getContext('2d');let sx=0,sy=0,sw=img.width,sh=img.height;if(img.width/img.height>aspect){sw=img.height*aspect;sx=(img.width-sw)/2}else{sh=img.width/aspect;sy=(img.height-sh)/2}g.drawImage(img,sx,sy,sw,sh,0,0,c.width,c.height);return c}
+const textureCache=new WeakMap();function textureFor(img,aspect){const key=aspect.toFixed(3);let m=textureCache.get(img);if(!m){m=new Map();textureCache.set(img,m)}if(!m.has(key))m.set(key,cropTexture(img,aspect));return m.get(key)}
+function drawPhoto(img,corners,alpha){const pts=corners.map(project),uv=[[0,img.height],[img.width,img.height],[img.width,0],[0,0]];ctx.save();ctx.globalAlpha=alpha;ctx.shadowColor='#000';ctx.shadowBlur=12;ctx.shadowOffsetY=4;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle='#111';ctx.fill();ctx.shadowBlur=0;ctx.globalAlpha=alpha;triImage(img,pts[0],pts[1],pts[2],uv[0],uv[1],uv[2]);triImage(img,pts[0],pts[2],pts[3],uv[0],uv[2],uv[3]);ctx.strokeStyle='rgba(222,204,166,.34)';ctx.lineWidth=.9;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.stroke();ctx.restore()}
+function drawSphereAtmosphere(t,R){
+ const zoom=val('zoom')/100, base=Math.min(W,H)*.78*zoom*R/3.25, cx=W/2, cy=H/2, strength=val('sphereGlow')/100;
+ if(strength>0){
+  const g=ctx.createRadialGradient(cx,cy,base*.12,cx,cy,base*1.42);
+  g.addColorStop(0,`rgba(92,111,145,${.12*strength})`);g.addColorStop(.48,`rgba(79,92,123,${.09*strength})`);g.addColorStop(1,'rgba(8,10,18,0)');
+  ctx.save();ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const rim=ctx.createRadialGradient(cx,cy,base*.86,cx,cy,base*1.08);rim.addColorStop(0,'rgba(215,183,121,0)');rim.addColorStop(.72,`rgba(215,183,121,${.12*strength})`);rim.addColorStop(1,'rgba(215,183,121,0)');ctx.fillStyle=rim;ctx.beginPath();ctx.arc(cx,cy,base*1.08,0,Math.PI*2);ctx.fill();ctx.restore();
+ }
+  if($('starfield').checked){ctx.save();for(let i=0;i<54;i++){const x=((i*197.31)%997)/997*W,y=((i*313.77)%991)/991*H,tw=.35+.65*(.5+.5*Math.sin(t*.0007+i*2.1));ctx.globalAlpha=.12+tw*.22;ctx.fillStyle=i%7===0?'#e6d0a7':'#c7d2e5';ctx.fillRect(x,y, i%7===0?1.5:1, i%7===0?1.5:1)}ctx.restore()}
+}
+function frame(t){
+ const dt=Math.min((t-last)/1000,.05)||0;last=t;
+ if(!drag){if($('auto').checked){const sp=val('speed')*.42;const axis=$('axis').value;if(axis==='vertical')rotX+=dt*sp;else if(axis==='diagonal'){rotY+=dt*sp*.72;rotX+=dt*sp*.42}else rotY+=dt*sp}if($('inertia').checked){rotY+=velX*dt;rotX=Math.max(-1.1,Math.min(1.1,rotX+velY*dt));const decay=Math.exp(-4.2*dt);velX*=decay;velY*=decay;if(Math.abs(velX)<.002)velX=0;if(Math.abs(velY)<.002)velY=0}}
+ if(sphereIntro<1){const duration=val('introDuration')*1000,raw=Math.min(1,(performance.now()-sphereIntroStart)/duration),ease=1-Math.pow(1-raw,3);sphereIntro=ease;if(raw>=1){sphereIntro=1;$('overlay').classList.remove('intro-active')}}
+ ctx.clearRect(0,0,W,H);const introScale=.18+.82*sphereIntro;drawSphereAtmosphere(t,(val('radius')/100)*introScale);renderedCards=[];
+ if(photos.length){const cols=val('density'),baseRows=val('rows'),effectiveRows=Math.max(baseRows,Math.ceil(photos.length/cols)),R=val('radius')/100*introScale,tileScale=val('tile')/100,space=val('spacing')/100,depth=val('depthEffect')/100;let cards=[];const slots=cols*effectiveRows,visibleCount=photos.length;
+  for(let i=0;i<visibleCount;i++){const slot=photos.length<=cols*baseRows?Math.floor((i+.5)*(cols*baseRows)/visibleCount):i,r=Math.floor(slot/cols),c=slot%cols;const lat=Math.PI/2-(r+.5)*Math.PI/effectiveRows,lon=(c/cols)*Math.PI*2+(r%2)*Math.PI/cols,B=basis(lat,lon),center=B.n.map(v=>v*R),pos=rotate(center),facing=rotate(B.n)[2],front=Math.max(0,Math.min(1,(facing+.22)/.75));
+   const depthScale=(.88+front*.14*depth)*introScale, w=2*Math.PI*(val('radius')/100)/cols*.82*space*tileScale*depthScale,h=Math.PI*(val('radius')/100)/effectiveRows*.82*space*tileScale*depthScale;
+   const corners=[];for(const [sx,sy] of [[-1,-1],[1,-1],[1,1],[-1,1]])corners.push(center.map((v,j)=>v+B.right[j]*sx*w/2+B.up[j]*sy*h/2));
+   const photo=photos[i],tex=textureFor(photo.img,w/h);cards.push({corners,z:pos[2],img:tex,n:B.n,name:photo.name,center:project(center),front});
+  }
+  cards.sort((a,b)=>a.z-b.z);for(const card of cards){const front=card.front;if(front>.015){const depthAlpha=.72+front*.28;drawPhoto(card.img,card.corners,(.12+front*.88)*depthAlpha*sphereIntro);if(front>.12)renderedCards.push({...card,screenCorners:card.corners.map(project)})}}
+ }
+ raf=requestAnimationFrame(frame)
+}
+raf=requestAnimationFrame(frame);
+canvas.addEventListener('pointerdown',e=>{if(!$('dragRotate').checked)return;velX=velY=0;pointerTime=performance.now();drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(!drag)return;const now=performance.now(),elapsed=Math.max(1,now-pointerTime)/1000,dx=e.clientX-drag.x,dy=e.clientY-drag.y;rotY+=dx*.006;rotX=Math.max(-1.1,Math.min(1.1,rotX+dy*.004));velX=(dx*.006)/elapsed;velY=(dy*.004)/elapsed;drag={x:e.clientX,y:e.clientY};pointerTime=now;$('tilt').value=Math.round(rotX*180/Math.PI);updateLabels()});const endDrag=()=>{drag=null};canvas.addEventListener('pointerup',endDrag);canvas.addEventListener('pointercancel',endDrag);canvas.addEventListener('lostpointercapture',endDrag);function pointInPolygon(x,y,pts){let inside=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const a=pts[i],b=pts[j];if(((a[1]>y)!==(b[1]>y))&&(x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0]))inside=!inside}return inside}canvas.addEventListener('dblclick',e=>{const r=canvas.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;const hits=renderedCards.filter(c=>pointInPolygon(x,y,c.screenCorners)).sort((a,b)=>b.z-a.z);const best=hits[0];if(best){const original=photos.find(p=>p.name===best.name);$('lightboxImage').src=original?original.url:best.img.toDataURL();$('lightboxCaption').textContent=best.name;$('lightbox').classList.add('open')}});$('lightboxClose').onclick=()=> $('lightbox').classList.remove('open');$('lightbox').addEventListener('click',e=>{if(e.target===$('lightbox'))$('lightbox').classList.remove('open')});canvas.addEventListener('wheel',e=>{e.preventDefault();$('zoom').value=Math.max(65,Math.min(160,val('zoom')+(e.deltaY<0?5:-5)));updateLabels()},{passive:false});
+$('resetBtn').onclick=()=>{rotY=0;rotX=0;$('tilt').value=0;$('zoom').value=100;updateLabels()};$('fullscreenBtn').onclick=()=>{const el=$('stage');if(!document.fullscreenElement)el.requestFullscreen?.();else document.exitFullscreen?.()};$('panelToggle').onclick=()=>{if(matchMedia('(max-width:760px)').matches)$('sidebar').classList.toggle('open');else document.querySelector('.app').classList.toggle('panel-hidden')};
+let pendingProjectNames=[];
+function settings(){return {app:'Sphere Studio',phase:'2.8-final-integration',version:'2.8.0',settings:Object.fromEntries(['density','rows','radius','tile','spacing','speed','tilt','zoom','bg','title','subtitle','showText','auto','dragRotate','axis','inertia','sceneDuration','sceneTransition','sceneFit','sceneKenBurns','cameraPreset','cameraIntensity','spherePause','revealDuration','sphereGlow','starfield','depthEffect','introDuration'].map(k=>[k,$(k).type==='checkbox'?$(k).checked:$(k).value])),photoNames:photos.map(p=>p.name)}}
+function fileToDataURL(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})}
+async function saveProject(){try{$('sceneStatus').textContent='Preparing project and embedding photographs…';const data=settings();data.photos=await Promise.all(photos.map(async p=>({name:p.name,type:p.file?.type||'image/jpeg',data:await fileToDataURL(p.file||await (await fetch(p.url)).blob())})));const blob=new Blob([JSON.stringify(data)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sphere-studio-v2.8.0-project.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);$('sceneStatus').textContent=`Project saved with ${data.photos.length} embedded photographs.`}catch(err){console.error(err);$('sceneStatus').textContent='Project save failed. Check available browser memory and storage.';alert('Could not embed the photographs. Try a smaller collection or lower-resolution copies.')}}
+$('saveBtn').onclick=saveProject;$('loadBtn').onclick=()=> $('projectFile').click();
+function dataUrlToPhoto(item){return new Promise(resolve=>{const img=new Image(),url=item.data;img.onload=()=>{const blobUrl=URL.createObjectURL(dataURLtoBlob(url));resolve({file:null,url:blobUrl,img,name:item.name||'portrait'})};img.onerror=()=>resolve(null);img.src=url})}
+function dataURLtoBlob(dataURL){const [head,body]=dataURL.split(',');const mime=(head.match(/data:(.*?);base64/)||[])[1]||'image/jpeg';const bin=atob(body),arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return new Blob([arr],{type:mime})}
+$('projectFile').onchange=async e=>{
+ const f=e.target.files?.[0];if(!f)return;
+ let stagedPhotos=[];
+ try{
+  const data=JSON.parse(await f.text());
+  if(!data||typeof data!=='object'||Array.isArray(data))throw new Error('Invalid project structure');
+  if(data.settings!==undefined&&(!data.settings||typeof data.settings!=='object'||Array.isArray(data.settings)))throw new Error('Invalid project settings');
+  if(data.photos!==undefined&&!Array.isArray(data.photos))throw new Error('Invalid embedded photo list');
+  if(Array.isArray(data.photos)){
+   stagedPhotos=(await Promise.all(data.photos.map(dataUrlToPhoto))).filter(Boolean);
+   if(stagedPhotos.length!==data.photos.length)throw new Error(`Only ${stagedPhotos.length} of ${data.photos.length} embedded photos could be decoded`);
+  }
+  // Commit only after every embedded image has decoded successfully.
+  stopRevealForLibraryChange();sceneRequest++;clearTransitionTimers();stopScene();
+  for(const [k,v] of Object.entries(data.settings||{})){
+   const el=$(k);if(!el)continue;
+   if(el.type==='checkbox')el.checked=!!v;else el.value=v;
+  }
+  pendingProjectNames=Array.isArray(data.photoNames)?data.photoNames:[];
+  rotX=val('tilt')*Math.PI/180;velX=velY=0;
+  $('bg').dispatchEvent(new Event('input'));$('title').dispatchEvent(new Event('input'));$('subtitle').dispatchEvent(new Event('input'));$('showText').dispatchEvent(new Event('change'));
+  updateLabels();$('cameraIntensityOut').textContent=val('cameraIntensity')+'%';$('sceneDurationOut').textContent=val('sceneDuration').toFixed(1)+'s';$('spherePauseOut').textContent=val('spherePause').toFixed(1)+'s';$('revealDurationOut').textContent=val('revealDuration').toFixed(1)+'s';
+  photos.forEach(releasePhoto);photos=stagedPhotos;stagedPhotos=[];sceneIndex=0;scenePlaying=false;if(photos.length)triggerSphereIntro();
+  showImg.removeAttribute('src');showImgB.removeAttribute('src');showImg.className='';showImgB.className='';renderThumbs();
+  if(Array.isArray(data.photos))$('sceneStatus').textContent=`Sphere Studio project restored: ${photos.length} of ${data.photos.length} photographs loaded.`;
+  else $('sceneStatus').textContent=pendingProjectNames.length?`Legacy project: settings loaded. Relink ${pendingProjectNames.length} original photographs.`:'Project settings loaded; no embedded photographs were included.';
+  updateSceneStatus();
+ }catch(err){stagedPhotos.forEach(releasePhoto);console.error(err);$('sceneStatus').textContent=`Project load failed: ${err.message}. Existing Photo Library was preserved.`;alert(`Could not restore this project. ${err.message}\nYour current Photo Library has been preserved.`);}
+ e.target.value='';
+};
+if($('relinkBtn')&&$('relinkFiles')){$('relinkBtn').onclick=()=> $('relinkFiles').click();$('relinkFiles').onchange=async e=>{const files=[...e.target.files].filter(f=>f.type.startsWith('image/'));stopRevealForLibraryChange();if(!files.length)return;const byName=new Map(files.map(f=>[f.name.toLowerCase(),f]));const missing=pendingProjectNames.filter(n=>!byName.has(String(n).toLowerCase()));const chosen=pendingProjectNames.length?pendingProjectNames.map(n=>byName.get(String(n).toLowerCase())).filter(Boolean):files;const loaded=await Promise.all(chosen.map(file=>new Promise(resolve=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>resolve({file,url,img,name:file.name});img.onerror=()=>{URL.revokeObjectURL(url);resolve(null)};img.src=url})));const valid=loaded.filter(Boolean);if(!valid.length){$('sceneStatus').textContent='No matching project photographs were found.';return;}photos.forEach(releasePhoto);photos=valid;sceneIndex=0;renderThumbs();if(sceneMode)showScenePhoto();$('sceneStatus').textContent=`Restored ${valid.length} photos.${missing.length?` ${missing.length} filenames were not found: ${missing.slice(0,4).join(', ')}${missing.length>4?'…':''}`:''}`;e.target.value=''};}
+
+// Phase 2.2 — guarded image pipeline, synchronized transitions and camera presets
+let sceneIndex=0,sceneRAF=0,sceneMode=false,scenePlaying=false,sceneElapsed=0,sceneLastTick=0,activeLayer=0,sceneRequest=0,transitionTimers=[],pendingAdvance=false;
+const showcase=$('showcase'),showImg=$('showcaseImage'),showImgB=$('showcaseImageB');
+function updateSceneStatus(){ $('sceneStatus').textContent=photos.length?`${photos.length} portraits · ${sceneMode?'Showcase mode':'Sphere gallery mode'}`:'Add photographs to begin.'; }
+function clearTransitionTimers(){transitionTimers.forEach(clearTimeout);transitionTimers=[];showcase.classList.remove('transition-black')}
+function setSceneMode(on){sceneMode=on;showcase.classList.toggle('active',on);$('showcaseExit').classList.toggle('active',on);canvas.style.visibility=on?'hidden':'visible';$('overlay').style.visibility=on?'hidden':'visible';$('sphereMode').classList.toggle('primary',!on);$('showcaseMode').classList.toggle('primary',on);if(on){if(!photos.length){alert('Please upload photographs before entering Showcase.');setSceneMode(false);return}sceneIndex=Math.max(0,Math.min(sceneIndex,photos.length-1));showScenePhoto(false);}else{stopScene();sceneRequest++;clearTransitionTimers();}updateSceneStatus();}
+function activeImage(){return activeLayer===0?showImg:showImgB}function inactiveImage(){return activeLayer===0?showImgB:showImg}
+function cameraClass(img){img.classList.remove('camera-motion','camera-zoom-in','camera-zoom-out','camera-pan-left','camera-pan-right','camera-pan-up','camera-pan-down','camera-drift');if(!$('sceneKenBurns').checked)return;const preset=$('cameraPreset').value,intensity=val('cameraIntensity')/100;const scale=1+intensity*.22,pan=(intensity*4).toFixed(2)+'%';img.classList.add('camera-motion');img.style.setProperty('--camera-scale',scale.toFixed(3));img.style.setProperty('--camera-pan',pan);const map={'gentle-zoom-in':'camera-zoom-in','gentle-zoom-out':'camera-zoom-out','pan-left':'camera-pan-left','pan-right':'camera-pan-right','pan-up':'camera-pan-up','pan-down':'camera-pan-down','drift':'camera-drift'};if(map[preset])img.classList.add(map[preset]);}
+function loadImageForLayer(img,url,requestId){return new Promise(resolve=>{let settled=false;const finish=ok=>{if(settled)return;settled=true;img.onload=null;img.onerror=null;resolve(ok&&requestId===sceneRequest)};img.onload=()=>finish(true);img.onerror=()=>finish(false);img.src=url;if(img.complete&&img.naturalWidth)finish(true);});}
+async function showScenePhoto(){if(!photos.length)return;const requestId=++sceneRequest;sceneIndex=(sceneIndex+photos.length)%photos.length;const photo=photos[sceneIndex],incoming=inactiveImage(),outgoing=activeImage(),transition=$('sceneTransition').value;stopTransitionClockOnly();clearTransitionTimers();incoming.className='';incoming.style.objectFit=$('sceneFit').value;const ok=await loadImageForLayer(incoming,photo.url,requestId);if(!ok)return;cameraClass(incoming);if(transition==='zoom'){incoming.classList.add('motion-zoom')}else if(transition==='slide'){incoming.classList.add('motion-slide')}else if(transition==='black'){incoming.classList.add('motion-fadeblack')}
+void incoming.offsetWidth;
+if(transition==='black'){showcase.classList.add('transition-black');transitionTimers.push(setTimeout(()=>{if(requestId!==sceneRequest)return;incoming.classList.add('enter');outgoing.classList.remove('enter');},480));transitionTimers.push(setTimeout(()=>{if(requestId===sceneRequest)showcase.classList.remove('transition-black')},1120));}else{requestAnimationFrame(()=>{if(requestId!==sceneRequest)return;incoming.classList.add('enter');outgoing.classList.remove('enter')});}
+activeLayer=1-activeLayer;$('showcaseIndex').textContent=`${String(sceneIndex+1).padStart(2,'0')} / ${String(photos.length).padStart(2,'0')}`;$('showcaseName').textContent=photo.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ');sceneElapsed=0;paintProgress();if(scenePlaying)startProgress();updateSceneStatus();}
+function stopTransitionClockOnly(){cancelAnimationFrame(sceneRAF);}
+function paintProgress(){const duration=Math.max(1,val('sceneDuration')*1000);$('showcaseProgress').style.width=Math.min(100,sceneElapsed/duration*100)+'%';}
+function startProgress(){cancelAnimationFrame(sceneRAF);sceneLastTick=performance.now();$('scenePlay').textContent='Ⅱ Pause sequence';const tick=now=>{if(!scenePlaying)return;sceneElapsed+=now-sceneLastTick;sceneLastTick=now;const duration=val('sceneDuration')*1000;if(sceneElapsed>=duration){if(photos.length<=1){sceneElapsed=duration;paintProgress();scenePlaying=false;$('scenePlay').textContent='▶ Play sequence';return;}sceneIndex=(sceneIndex+1)%photos.length;showScenePhoto();return;}paintProgress();sceneRAF=requestAnimationFrame(tick)};sceneRAF=requestAnimationFrame(tick)}
+function stopScene(){scenePlaying=false;cancelAnimationFrame(sceneRAF);$('scenePlay').textContent='▶ Play sequence';paintProgress()}
+$('sphereMode').onclick=()=>setSceneMode(false);$('showcaseMode').onclick=()=>setSceneMode(true);$('exitShowcase').onclick=()=>setSceneMode(false);
+$('scenePrev').onclick=()=>{if(!photos.length)return;stopScene();sceneIndex=(sceneIndex-1+photos.length)%photos.length;showScenePhoto()};$('sceneNext').onclick=()=>{if(!photos.length)return;stopScene();sceneIndex=(sceneIndex+1)%photos.length;showScenePhoto()};
+$('scenePlay').onclick=()=>{if(!sceneMode)setSceneMode(true);if(!photos.length)return;if(scenePlaying){stopScene()}else{scenePlaying=true;startProgress()}};
+$('sceneDuration').oninput=()=>{$('sceneDurationOut').textContent=val('sceneDuration').toFixed(1)+'s';paintProgress()};$('sceneFit').onchange=()=>{showImg.style.objectFit=$('sceneFit').value;showImgB.style.objectFit=$('sceneFit').value};
+function refreshCamera(){if(!sceneMode||!photos.length)return;const wasPlaying=scenePlaying;stopScene();showScenePhoto();if(wasPlaying){scenePlaying=true;startProgress()}}
+$('sceneTransition').onchange=refreshCamera;$('sceneKenBurns').onchange=refreshCamera;$('cameraPreset').onchange=refreshCamera;$('cameraIntensity').oninput=()=>{$('cameraIntensityOut').textContent=val('cameraIntensity')+'%';refreshCamera()};
+window.addEventListener('keydown',e=>{if(!sceneMode)return;if(e.key==='Escape')setSceneMode(false);if(e.key==='ArrowRight')$('sceneNext').click();if(e.key==='ArrowLeft')$('scenePrev').click();if(e.key===' '){e.preventDefault();$('scenePlay').click()}});
+$('cameraIntensityOut').textContent=val('cameraIntensity')+'%';$('sceneDurationOut').textContent=val('sceneDuration').toFixed(1)+'s';
+// Phase 2.6 — position-aware portrait extraction from the live sphere.
+let revealRunning=false,revealPreviousState={},revealOrder=[],revealPosition=0,revealRunToken=0,revealSuccessCount=0,revealFailedCount=0;
+let revealOriginalRotation={y:0,x:0},revealAnimation=null,revealTimeout=null;
+const revealPanel=$('sphereReveal'),revealImage=$('sphereRevealImage');
+function finishSphereReveal(message='All photographs have been revealed.'){
+ revealRunToken++;revealRunning=false;
+ if(revealAnimation){try{revealAnimation.cancel()}catch{}revealAnimation=null;}
+ if(revealTimeout){clearTimeout(revealTimeout);revealTimeout=null;}
+ revealPanel.className='sphere-reveal';revealImage.onload=null;revealImage.onerror=null;revealImage.removeAttribute('src');revealImage.style.cssText='';
+ $('auto').checked=!!revealPreviousState.auto;$('speed').value=revealPreviousState.speed??$('speed').value;$('axis').value=revealPreviousState.axis??$('axis').value;velX=revealPreviousState.velX||0;velY=revealPreviousState.velY||0;
+ rotY=revealOriginalRotation.y;rotX=revealOriginalRotation.x;$('tilt').value=Math.max(-35,Math.min(35,Math.round(rotX*180/Math.PI)));updateLabels();
+ $('sphereRevealBtn').textContent='▶ Start random sphere reveal';$('sphereRevealStatus').textContent=message;$('sphereRevealProgress').style.width='0%';$('revealDiagnostics').textContent=`Reveal QA: ${message.startsWith('Complete:')?'complete':'stopped'} · ${revealSuccessCount} successful · ${revealFailedCount} failed`;
+}
+function revealWait(ms,token){return new Promise(resolve=>setTimeout(()=>resolve(token===revealRunToken&&revealRunning),ms));}
+function revealLoad(photo,token){return new Promise(resolve=>{
+ let settled=false;const timeout=setTimeout(()=>done(false),10000);
+ const done=ok=>{if(settled)return;settled=true;clearTimeout(timeout);revealImage.onload=null;revealImage.onerror=null;resolve(ok&&token===revealRunToken&&revealRunning&&photos.includes(photo));};
+ revealImage.onload=()=>done(true);revealImage.onerror=()=>done(false);revealImage.src=photo.url;
+ if(revealImage.complete)done(revealImage.naturalWidth>0);
+ });}
+function sphereSlotForPhoto(photo){
+ const index=photos.indexOf(photo);if(index<0||!photos.length)return null;
+ const cols=val('density'),baseRows=val('rows'),effectiveRows=Math.max(baseRows,Math.ceil(photos.length/cols));
+ const slot=photos.length<=cols*baseRows?Math.floor((index+.5)*(cols*baseRows)/photos.length):index;
+ const r=Math.floor(slot/cols),c=slot%cols;
+ return {lat:Math.PI/2-(r+.5)*Math.PI/effectiveRows,lon:(c/cols)*Math.PI*2+(r%2)*Math.PI/cols,rows:effectiveRows};
+}
+function shortestAngle(from,to){let d=(to-from)%(Math.PI*2);if(d>Math.PI)d-=Math.PI*2;if(d< -Math.PI)d+=Math.PI*2;return d;}
+function orientSphereToPhoto(photo,token){
+ const slot=sphereSlotForPhoto(photo);if(!slot)return Promise.resolve(false);
+ $('auto').checked=false;velX=velY=0;
+ // Renderer applies Y rotation first, then X rotation. Solve the inverse so this
+ // sphere normal lands exactly on the camera's +Z axis.
+ const n=[Math.cos(slot.lat)*Math.sin(slot.lon),Math.sin(slot.lat),Math.cos(slot.lat)*Math.cos(slot.lon)];
+ const targetY=Math.atan2(n[0],n[2]);
+ const targetX=Math.atan2(n[1],Math.hypot(n[0],n[2]));
+ const fromY=rotY,fromX=rotX,dy=shortestAngle(fromY,targetY),dx=shortestAngle(fromX,targetX),start=performance.now(),duration=760;
+ return new Promise(resolve=>{const step=now=>{
+  if(token!==revealRunToken||!revealRunning){resolve(false);return;}
+  const t=Math.min(1,(now-start)/duration),e=1-Math.pow(1-t,3);rotY=fromY+dy*e;rotX=fromX+dx*e;
+  if(t<1)requestAnimationFrame(step);else{rotY=targetY;rotX=targetX;resolve(true);}
+ };requestAnimationFrame(step);});
+}
+function getPhotoSphereAnchor(photo){
+ const slot=sphereSlotForPhoto(photo);if(!slot)return null;
+ const R=val('radius')/100,introScale=Math.max(.18,sphereIntro),radius=R*introScale;
+ const B=basis(slot.lat,slot.lon),center=B.n.map(v=>v*radius),screen=project(center);
+ const cols=val('density'),rows=slot.rows,space=val('spacing')/100,tileScale=val('tile')/100;
+ const w=2*Math.PI*R/cols*.82*space*tileScale,h=Math.PI*R/rows*.82*space*tileScale;
+ const corners=[];for(const [sx,sy] of [[-1,-1],[1,-1],[1,1],[-1,1]])corners.push(center.map((v,j)=>v+B.right[j]*sx*w/2+B.up[j]*sy*h/2));
+ const pts=corners.map(project),xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]);
+ return {x:screen[0],y:screen[1],w:Math.max(18,Math.max(...xs)-Math.min(...xs)),h:Math.max(24,Math.max(...ys)-Math.min(...ys))};
+}
+function revealCameraClass(){
+ const enabled=$('sceneKenBurns').checked,camera=enabled?$('cameraPreset').value:'static',intensity=val('cameraIntensity')/100;
+ const scale=1+intensity*.22,pan=(intensity*4).toFixed(2)+'%';
+ const presets={'gentle-zoom-in':'camera-zoom-in','gentle-zoom-out':'camera-zoom-out','pan-left':'camera-pan-left','pan-right':'camera-pan-right','pan-up':'camera-pan-up','pan-down':'camera-pan-down','drift':'camera-drift','static':'camera-static'};
+ revealImage.className=presets[camera]||'camera-static';revealImage.style.setProperty('--camera-scale',String(scale));revealImage.style.setProperty('--camera-pan',pan);
+ return camera;
+}
+function animatePortraitFromAnchor(anchor,token,returning=false){
+ if(!anchor)return Promise.resolve(false);
+ const rect=$('stage').getBoundingClientRect(),full={left:0,top:0,width:rect.width,height:rect.height},small={left:anchor.x-anchor.w/2,top:anchor.y-anchor.h/2,width:anchor.w,height:anchor.h};
+ const from=returning?full:small,to=returning?small:full,fit=$('sceneFit').value,transition=$('sceneTransition').value;
+ revealImage.style.objectFit=fit;revealImage.style.border='0';revealImage.style.boxShadow='none';revealImage.style.borderRadius='0';
+ revealImage.style.left=from.left+'px';revealImage.style.top=from.top+'px';revealImage.style.width=from.width+'px';revealImage.style.height=from.height+'px';
+ revealPanel.classList.remove('transition-black','transition-slide','transition-zoom');
+ const duration=returning?850:950;
+ const frames=returning?[
+  {left:full.left+'px',top:full.top+'px',width:full.width+'px',height:full.height+'px',opacity:1,transform:'none'},
+  {left:small.left+'px',top:small.top+'px',width:small.width+'px',height:small.height+'px',opacity:0,transform:'scale(.92)'}
+ ]:[
+  {left:small.left+'px',top:small.top+'px',width:small.width+'px',height:small.height+'px',opacity:0,transform:'scale(.92)'},
+  {left:full.left+'px',top:full.top+'px',width:full.width+'px',height:full.height+'px',opacity:1,transform:'none'}
+ ];
+ if(!returning&&transition==='black')revealPanel.classList.add('transition-black');
+ if(!returning&&transition==='slide')revealPanel.classList.add('transition-slide');
+ if(!returning&&transition==='zoom')revealPanel.classList.add('transition-zoom');
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ return new Promise(resolve=>{try{
+  if(reduced){revealImage.style.left=to.left+'px';revealImage.style.top=to.top+'px';revealImage.style.width=to.width+'px';revealImage.style.height=to.height+'px';revealImage.style.opacity=returning?'0':'1';if(!returning)revealCameraClass();resolve(token===revealRunToken&&revealRunning);return;}
+  revealAnimation=revealImage.animate(frames,{duration,easing:returning?'cubic-bezier(.45,0,.85,.35)':'cubic-bezier(.18,.78,.22,1)',fill:'forwards'});
+  revealAnimation.onfinish=()=>{const finishedAnimation=revealAnimation;revealAnimation=null;
+   if(!returning){revealImage.style.left='0px';revealImage.style.top='0px';revealImage.style.width='100%';revealImage.style.height='100%';revealImage.style.opacity='1';revealCameraClass();}
+   else{revealImage.style.left=small.left+'px';revealImage.style.top=small.top+'px';revealImage.style.width=small.width+'px';revealImage.style.height=small.height+'px';revealImage.style.opacity='0';revealImage.style.transform='none';revealPanel.classList.remove('transition-black','transition-slide','transition-zoom');}
+   if(finishedAnimation){finishedAnimation.oncancel=null;try{finishedAnimation.cancel()}catch{}}
+   resolve(token===revealRunToken&&revealRunning);
+  };revealAnimation.oncancel=()=>resolve(false);
+ }catch(err){console.warn('Cinematic extraction animation fallback:',err);resolve(false);}});
+}
+async function runSphereReveal(token){
+ const initialDelay=Math.max(0,val('spherePause')*1000);$('sphereRevealStatus').textContent=`Sphere rotating for ${val('spherePause').toFixed(1)} seconds before the first reveal…`;
+ if(!await revealWait(initialDelay,token))return;
+ while(revealRunning&&token===revealRunToken&&revealPosition<revealOrder.length){
+  const photo=revealOrder[revealPosition];if(!photo||!photos.includes(photo)){finishSphereReveal('Sequence stopped because the photo library changed.');return;}
+  $('sphereRevealStatus').textContent=`Locating ${revealPosition+1} of ${revealOrder.length}: ${photo.name}`;
+  if(!await revealLoad(photo,token)){if(token!==revealRunToken||!revealRunning)return;revealFailedCount++;$('sphereRevealStatus').textContent=`Could not load ${photo.name}; skipped.`;$('revealDiagnostics').textContent=`Reveal QA: running · ${revealSuccessCount} successful · ${revealFailedCount} failed`;revealPosition++;continue;}
+  if(!await orientSphereToPhoto(photo,token))return;
+  if(!await revealWait(180,token))return;
+  const anchor=getPhotoSphereAnchor(photo);if(!anchor){finishSphereReveal(`Could not calculate a sphere position for ${photo.name}.`);return;}
+  $('sphereRevealCaption').textContent=photo.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ');
+  $('sphereRevealIndex').textContent=`${String(revealPosition+1).padStart(2,'0')} / ${String(revealOrder.length).padStart(2,'0')}`;
+  $('sphereRevealProgress').style.transition='none';$('sphereRevealProgress').style.width='0%';revealPanel.className='sphere-reveal active';revealImage.style.opacity='0';
+  if(!await animatePortraitFromAnchor(anchor,token,false))return;
+  revealPosition++;revealSuccessCount++;$('sphereRevealStatus').textContent=`Revealing ${revealPosition} of ${revealOrder.length}: ${photo.name}`;$('revealDiagnostics').textContent=`Reveal QA: running · ${revealSuccessCount} successful · ${revealFailedCount} failed`;
+  const holdMs=Math.max(1000,val('revealDuration')*1000);$('sphereRevealProgress').style.transition=`width ${holdMs}ms linear`;requestAnimationFrame(()=>$('sphereRevealProgress').style.width='100%');
+  if(!await revealWait(holdMs,token))return;
+  if(!await animatePortraitFromAnchor(anchor,token,true))return;
+  revealPanel.className='sphere-reveal';revealImage.removeAttribute('src');revealImage.style.cssText='';$('sphereRevealProgress').style.width='0%';
+  if(!await revealWait(220,token))return;
+ }
+ if(revealRunning&&token===revealRunToken)finishSphereReveal(`Complete: ${revealSuccessCount} of ${revealOrder.length} photographs revealed and returned; ${revealFailedCount} failed.`);
+}
+function startSphereReveal(){
+ if(revealRunning){finishSphereReveal('Sequence stopped.');return;}if(!photos.length){$('sphereRevealStatus').textContent='Upload photographs before starting.';return;}
+ revealPreviousState={auto:$('auto').checked,speed:$('speed').value,axis:$('axis').value,velX,velY};revealOriginalRotation={y:rotY,x:rotX};
+ revealOrder=photos.slice();for(let i=revealOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[revealOrder[i],revealOrder[j]]=[revealOrder[j],revealOrder[i]];}
+ revealPosition=0;revealSuccessCount=0;revealFailedCount=0;$('revealDiagnostics').textContent='Reveal QA: running · 0 successful · 0 failed';revealRunning=true;const token=++revealRunToken;velX=velY=0;$('auto').checked=true;if(val('speed')===0){$('speed').value=2;updateLabels();}
+ $('sphereRevealBtn').textContent='■ Stop sequence';runSphereReveal(token).catch(err=>{console.error('Sphere reveal failed:',err);if(token===revealRunToken)finishSphereReveal('Sequence stopped because an unexpected error occurred.');});
+}
+$('sphereRevealBtn').onclick=startSphereReveal;
+$('spherePause').oninput=()=>{$('spherePauseOut').textContent=val('spherePause').toFixed(1)+'s'};
+$('revealDuration').oninput=()=>{$('revealDurationOut').textContent=val('revealDuration').toFixed(1)+'s'};
+
+updateSceneStatus();
+})();
+</script></body></html>
