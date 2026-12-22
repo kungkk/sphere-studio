@@ -428,12 +428,12 @@ $('timelineEqualize').onclick=()=>{const d=Math.max(1,Math.min(300,Number($('def
 // SFX Kit integration — metadata follows wyzowl/sfx-kit sounds.json (CC0 1.0).
 const SFX_RAW_BASE='https://raw.githubusercontent.com/wyzowl/sfx-kit/main/';
 const SFX_LIBRARY={
- 'whoosh-medium-soft':{id:'whoosh-medium-soft',name:'Whoosh, medium and soft',file:'sounds/whooshes/whoosh-medium-soft.wav',duration:0.543,syncAt:0.229,syncMeets:'move-peak',underVoiceoverDb:-2,description:'Smooth sweep for scene movement.'},
- 'riser-2s-soft':{id:'riser-2s-soft',name:'Riser, 2 s, soft',file:'sounds/risers-and-fallers/riser-2s-soft.wav',duration:2.189,syncAt:1.994,syncMeets:'arrival',underVoiceoverDb:-3,description:'Builds to a reveal; its sync point is the end.'},
- 'shimmer-medium-bright':{id:'shimmer-medium-bright',name:'Shimmer, medium, bright',file:'sounds/shimmers/shimmer-medium-bright.wav',duration:1.109,syncAt:0.011,syncMeets:'instant',underVoiceoverDb:-3,description:'Bright glints for a reveal or highlight.'},
- 'impact-light-firm':{id:'impact-light-firm',name:'Impact, light, firm',file:'sounds/impacts/impact-light-firm.wav',duration:0.099,syncAt:0.011,syncMeets:'instant',underVoiceoverDb:-2,description:'Light contact sound for a scene landing.'},
- 'appear-materialise':{id:'appear-materialise',name:'Materialise',file:'sounds/appear-and-vanish/appear-materialise.wav',duration:1.209,syncAt:0.026,syncMeets:'action-start',underVoiceoverDb:-3,description:'Soft particles gathering into view.'},
- 'click-button-medium':{id:'click-button-medium',name:'Button click, medium',file:'sounds/interface/click-button-medium.wav',duration:0.017,syncAt:0.009,syncMeets:'instant',underVoiceoverDb:-1,description:'Crisp interface press.'}
+ 'whoosh-medium-soft':{id:'whoosh-medium-soft',name:'Whoosh, medium and soft',file:'sounds/whooshes/whoosh-medium-soft.wav',duration:0.543,syncAt:0.229,adaptRate:[0.85,1.2],syncMeets:'move-peak',underVoiceoverDb:-2,description:'Smooth sweep for scene movement.'},
+ 'riser-2s-soft':{id:'riser-2s-soft',name:'Riser, 2 s, soft',file:'sounds/risers-and-fallers/riser-2s-soft.wav',duration:2.189,syncAt:1.994,adaptRate:[0.9,1.1],syncMeets:'arrival',underVoiceoverDb:-3,description:'Builds to a reveal; its sync point is the end.'},
+ 'shimmer-medium-bright':{id:'shimmer-medium-bright',name:'Shimmer, medium, bright',file:'sounds/shimmers/shimmer-medium-bright.wav',duration:1.109,syncAt:0.011,adaptRate:[1,1],syncMeets:'instant',underVoiceoverDb:-3,description:'Bright glints for a reveal or highlight.'},
+ 'impact-light-firm':{id:'impact-light-firm',name:'Impact, light, firm',file:'sounds/impacts/impact-light-firm.wav',duration:0.099,syncAt:0.011,adaptRate:[0.92,1.1],syncMeets:'instant',underVoiceoverDb:-2,description:'Light contact sound for a scene landing.'},
+ 'appear-materialise':{id:'appear-materialise',name:'Materialise',file:'sounds/appear-and-vanish/appear-materialise.wav',duration:1.209,syncAt:0.026,adaptRate:[0.85,1.2],syncMeets:'action-start',underVoiceoverDb:-3,description:'Soft particles gathering into view.'},
+ 'click-button-medium':{id:'click-button-medium',name:'Button click, medium',file:'sounds/interface/click-button-medium.wav',duration:0.017,syncAt:0.009,adaptRate:[0.9,1.15],syncMeets:'instant',underVoiceoverDb:-1,description:'Crisp interface press.'}
 };
 let sfxClips=[];let sfxContext=null;let sfxSources=[];const sfxBufferCache=new WeakMap();
 const AudioContextClass=()=>window.AudioContext||window.webkitAudioContext;
@@ -448,8 +448,9 @@ function renderSfxList(){
   const row=document.createElement('div');row.className='sfx-clip';
   const info=document.createElement('div');const title=document.createElement('b');title.textContent=sound.name;
   const meta=document.createElement('small');meta.innerHTML=`Sync <span class="sfx-metric">${sfxFmt(clip.eventTimeMs)}</span> · Start <span class="sfx-metric">${sfxFmt(timing.startMs)}</span> · ${sound.syncMeets} · ${Number(clip.gainDb)||0} dB`;
-  const note=document.createElement('small');note.textContent=`sync.at ${sound.syncAt.toFixed(3)} s · voiceover guidance ${sound.underVoiceoverDb} dB`;
+  const note=document.createElement('small');note.textContent=`sync.at ${sound.syncAt.toFixed(3)} s · voiceover guidance ${sound.underVoiceoverDb} dB · rate ${Number(clip.rate||1).toFixed(2)}×`;
   info.append(title,meta,note);
+  if(sound.adaptRate&&sound.adaptRate[1]>sound.adaptRate[0]){const rate=document.createElement('input');rate.type='range';rate.min=String(sound.adaptRate[0]);rate.max=String(sound.adaptRate[1]);rate.step='0.01';rate.value=String(clip.rate||1);rate.title=`Playback rate ${sound.adaptRate[0]}×–${sound.adaptRate[1]}×`;rate.setAttribute('aria-label',`Playback rate for ${sound.name}`);rate.addEventListener('input',()=>{clip.rate=Number(rate.value);note.textContent=`sync.at ${sound.syncAt.toFixed(3)} s · voiceover guidance ${sound.underVoiceoverDb} dB · rate ${clip.rate.toFixed(2)}×`});rate.addEventListener('change',()=>renderSfxList());info.append(rate)}else{const fixed=document.createElement('small');fixed.textContent='Playback rate fixed at 1.00×';info.append(fixed)}
   const actions=document.createElement('div');actions.className='sfx-clip-actions';
   const play=document.createElement('button');play.textContent='▶';play.title='Preview this sound';play.onclick=()=>previewSfxClip(clip);
   const remove=document.createElement('button');remove.textContent='×';remove.title='Remove cue';remove.onclick=()=>{sfxClips.splice(index,1);renderSfxList()};actions.append(play,remove);row.append(info,actions);host.append(row);
