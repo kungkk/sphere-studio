@@ -1,0 +1,69 @@
+{
+  "name": "Wyzowl SFX Kit sample integration",
+  "source": "https://github.com/wyzowl/sfx-kit",
+  "source_version": "1.0.0",
+  "license": "CC0-1.0",
+  "asset_base_url": "https://raw.githubusercontent.com/wyzowl/sfx-kit/main/",
+  "assets": [
+    {
+      "id": "whoosh-medium-soft",
+      "file": "sounds/whooshes/whoosh-medium-soft.wav",
+      "duration": 0.543,
+      "sync": {
+        "at": 0.229,
+        "meets": "move-peak"
+      },
+      "under_voiceover_db": -2
+    },
+    {
+      "id": "riser-2s-soft",
+      "file": "sounds/risers-and-fallers/riser-2s-soft.wav",
+      "duration": 2.189,
+      "sync": {
+        "at": 1.994,
+        "meets": "arrival"
+      },
+      "under_voiceover_db": -3
+    },
+    {
+      "id": "shimmer-medium-bright",
+      "file": "sounds/shimmers/shimmer-medium-bright.wav",
+      "duration": 1.109,
+      "sync": {
+        "at": 0.011,
+        "meets": "instant"
+      },
+      "under_voiceover_db": -3
+    },
+    {
+      "id": "impact-light-firm",
+      "file": "sounds/impacts/impact-light-firm.wav",
+      "duration": 0.099,
+      "sync": {
+        "at": 0.011,
+        "meets": "instant"
+      },
+      "under_voiceover_db": -2
+    },
+    {
+      "id": "appear-materialise",
+      "file": "sounds/appear-and-vanish/appear-materialise.wav",
+      "duration": 1.209,
+      "sync": {
+        "at": 0.026,
+        "meets": "action-start"
+      },
+      "under_voiceover_db": -3
+    },
+    {
+      "id": "click-button-medium",
+      "file": "sounds/interface/click-button-medium.wav",
+      "duration": 0.017,
+      "sync": {
+        "at": 0.009,
+        "meets": "instant"
+      },
+      "under_voiceover_db": -1
+    }
+  ]
+}
