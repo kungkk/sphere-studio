@@ -6,7 +6,7 @@ A separate demo build extending the current Sphere Studio v2.8.0 Phase 3 project
 
 - Selectable SFX sample library: whoosh, riser, shimmer, impact, materialise, and UI click.
 - Timeline cue placement using each sound's `sync.at` metadata.
-- Cue list with event time, calculated start time, sync semantics, gain, and voiceover-level guidance.
+- Cue list with event time, calculated start time, sync semantics, gain, playback-rate controls within each sound's permitted adaptation range, and voiceover-level guidance.
 - Automatic sample cue builder for photo reveals and scene transitions.
 - Individual sound preview and SFX-track preview.
 - Web Audio scheduling against the same timeline clock used by slideshow playback.
@@ -19,8 +19,9 @@ A separate demo build extending the current Sphere Studio v2.8.0 Phase 3 project
 2. Add two or more photographs.
 3. Open **Make a video** and use the scene timeline.
 4. Under **Sound effects · SFX Kit**, choose **Build demo cues** or add an effect at the current timeline event time.
-5. Use the per-cue play button or **Preview SFX track**.
-6. Export with **Create MP4 video**. The browser must support `MediaRecorder`, canvas `captureStream()`, Web Audio, and MP4/H.264 recording.
+5. Adjust clip gain and playback rate where the selected sound allows it.
+6. Use the per-cue play button or **Preview SFX track**.
+7. Export with **Create MP4 video**. The browser must support `MediaRecorder`, canvas `captureStream()`, Web Audio, and MP4/H.264 recording.
 
 ## Sound assets and licence
 
