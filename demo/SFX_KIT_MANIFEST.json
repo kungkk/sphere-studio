@@ -13,6 +13,10 @@
         "at": 0.229,
         "meets": "move-peak"
       },
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
       "under_voiceover_db": -2
     },
     {
@@ -23,6 +27,10 @@
         "at": 1.994,
         "meets": "arrival"
       },
+      "adapt_rate": [
+        0.9,
+        1.1
+      ],
       "under_voiceover_db": -3
     },
     {
@@ -33,6 +41,10 @@
         "at": 0.011,
         "meets": "instant"
       },
+      "adapt_rate": [
+        1,
+        1
+      ],
       "under_voiceover_db": -3
     },
     {
@@ -43,6 +55,10 @@
         "at": 0.011,
         "meets": "instant"
       },
+      "adapt_rate": [
+        0.92,
+        1.1
+      ],
       "under_voiceover_db": -2
     },
     {
@@ -53,6 +69,10 @@
         "at": 0.026,
         "meets": "action-start"
       },
+      "adapt_rate": [
+        0.85,
+        1.2
+      ],
       "under_voiceover_db": -3
     },
     {
@@ -63,6 +83,10 @@
         "at": 0.009,
         "meets": "instant"
       },
+      "adapt_rate": [
+        0.9,
+        1.15
+      ],
       "under_voiceover_db": -1
     }
   ]
